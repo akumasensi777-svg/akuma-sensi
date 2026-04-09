@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKUMA SENSI</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:sans-serif;
+overflow-x:hidden;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeZoom{
+from{opacity:0;transform:scale(0.8)}
+to{opacity:1;transform:scale(1)}
+}
+
+@keyframes slideUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* TOPO */
+.topo{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px;
+background:#000;
+border-bottom:2px solid red;
+z-index:999;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+/* ESPAÇO DA LOGO (VAZIO) */
+.logo-space{
+width:32px;
+height:32px;
+border-radius:50%;
+background:transparent;
+border:1px solid rgba(255,0,0,0.3);
+}
+
+.menu{
+display:flex;
+gap:15px;
+overflow-x:auto;
+flex:1;
+}
+
+.menu span{
+color:#aaa;
+cursor:pointer;
+white-space:nowrap;
+font-size:14px;
+}
+
+.menu span:hover{color:red}
+
+/* LOGIN */
+#login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+animation:fadeZoom 0.6s;
+}
+
+.login-box{
+width:90%;
+max-width:340px;
+padding:40px;
+border-radius:25px;
+background:#000;
+box-shadow:0 0 40px red;
+text-align:center;
+animation:slideUp 0.7s;
+}
+
+.login-box h1{
+font-size:18px;
+color:#ccc;
+margin-bottom:5px;
+}
+
+.login-box h2{
+color:red;
+font-size:28px;
+text-shadow:0 0 20px red;
+margin-bottom:30px;
+}
+
+.login-box button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff0000,#8b0000);
+color:white;
+font-weight:bold;
+font-size:16px;
+box-shadow:0 0 20px red;
+}
+
+/* APP */
+#app{
+display:none;
+padding:80px 15px;
+animation:fadeZoom 0.6s;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+/* CARD */
+.card{
+background:#0a0a0a;
+padding:20px;
+margin:12px 0;
+border-radius:20px;
+box-shadow:0 0 20px red;
+text-align:center;
+animation:slideUp 0.5s;
+}
+
+.card button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:20px;
+background:linear-gradient(45deg,#ff0000,#8b0000);
+color:white;
+font-weight:bold;
+}
+
+/* STATUS */
+.status{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.status div{
+background:#000;
+padding:15px;
+border-radius:15px;
+}
+
+/* RAM CENTRAL */
+.status div:last-child{
+grid-column:1/3;
+text-align:center;
+}
+
+/* TOAST */
+#toast{
+position:fixed;
+top:90px;
+left:50%;
+transform:translateX(-50%);
+background:#111;
+padding:10px 20px;
+border-radius:10px;
+box-shadow:0 0 10px red;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOPO -->
+<div class="topo">
+<div class="logo">
+<span>AKUMA</span>
+
+<div class="logo-space"></div>
+
+<span>SENSI</span>
+</div>
+
+<div class="menu">
+<span onclick="page('otim')">OTIMIZAÇÃO</span>
+<span onclick="page('pack')">PACK</span>
+<span onclick="abrir('https://www.tiktok.com/@akuma.sensi.ff')">TIKTOK</span>
+</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+<div class="login-box">
+
+<h1>SEJA BEM VINDO</h1>
+<h2>AKUMA SENSI</h2>
+
+<button onclick="entrar()">ENTRAR</button>
+
+</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div id="otim" class="page active">
+
+<div class="card">
+<h3>📊 STATUS</h3>
+<div class="status">
+<div id="fps">FPS:60</div>
+<div id="ping">PING:90</div>
+<div id="ram">RAM:70%</div>
+</div>
+</div>
+
+<div class="card"><button onclick="fpsBoost()">FPS EXTREMO</button></div>
+<div class="card"><button onclick="ramClean()">LIMPAR RAM</button></div>
+<div class="card"><button onclick="pingBoost()">REDUZIR PING</button></div>
+<div class="card"><button onclick="cooler()">RESFRIAR</button></div>
+<div class="card"><button onclick="autoBoost()">AUTO BOOST</button></div>
+<div class="card"><button onclick="ia()">🤖 IA OTIMIZAÇÃO</button></div>
+<div class="card"><button onclick="akuma()">AKUMA MODE 😈</button></div>
+
+</div>
+
+<div id="pack" class="page">
+<div class="card"><button onclick="abrir('https://discord.gg/xzXqCehJ4b')">PACK ANDROID</button></div>
+<div class="card"><button onclick="abrir('https://discord.gg/JhrPgBcSgB')">PACK IOS</button></div>
+<div class="card"><button onclick="abrir('https://discord.gg/BY2jVDCxpp')">PACK MOBILADOR</button></div>
+<div class="card"><button onclick="abrir('https://discord.gg/9xhcv7RveM')">PACK EMULADOR</button></div>
+</div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+function entrar(){
+document.getElementById("login").style.animation="fadeZoom 0.5s reverse";
+
+setTimeout(()=>{
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+},400);
+}
+
+function page(p){
+document.querySelectorAll(".page").forEach(e=>e.classList.remove("active"));
+document.getElementById(p).classList.add("active");
+}
+
+let fps=60,ping=90,ram=70;
+
+let fpsEl=document.getElementById("fps");
+let pingEl=document.getElementById("ping");
+let ramEl=document.getElementById("ram");
+
+function update(){
+fpsEl.innerText="FPS:"+fps;
+pingEl.innerText="PING:"+ping;
+ramEl.innerText="RAM:"+ram+"%";
+}
+
+function msg(t){
+let toast=document.getElementById("toast");
+toast.innerText=t;
+toast.style.display="block";
+setTimeout(()=>toast.style.display="none",2000);
+}
+
+function fpsBoost(){fps=120;msg("FPS 120 🚀");update();}
+function ramClean(){ram=20;msg("RAM LIMPA ⚡");update();}
+function pingBoost(){ping=20;msg("PING BAIXO 📡");update();}
+function cooler(){msg("RESFRIADO 🥶");}
+function autoBoost(){msg("BOOST ⚡");}
+
+function ia(){
+msg("IA ANALISANDO...");
+setTimeout(()=>{fps=144;update();msg("FPS MAX");},1000);
+setTimeout(()=>{ram=30;update();msg("RAM OK");},2000);
+setTimeout(()=>{ping=25;update();msg("PING OK");},3000);
+}
+
+function akuma(){
+fps=144;ping=10;ram=10;
+msg("AKUMA 🔥");
+update();
+}
+
+function abrir(l){
+window.open(l,"_blank");
+}
+
+</script>
+
+</body>
+</html>
